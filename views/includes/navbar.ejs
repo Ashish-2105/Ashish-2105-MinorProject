@@ -1,0 +1,71 @@
+<nav class="navbar navbar-expand-md sticky-top">
+    <div class="container-fluid d-flex flex-column align-items-center">
+        <!-- Top Half: Logo, Categories, Actions -->
+        <div class="w-100 d-flex justify-content-between align-items-center px-4">
+            <a class="navbar-brand" href="/listings">
+                <i class="fa-regular fa-compass"></i>
+            </a>
+
+            <div class="nav-center d-none d-md-flex">
+                <a href="/listings" class="nav-cat active">
+                     <i class="fa-solid fa-house"></i>
+                     <span>Homes</span>
+                </a>
+                <a href="#" class="nav-cat">
+                    <span class="badge-new">NEW</span>
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>Experiences</span>
+                </a>
+                <a href="#" class="nav-cat">
+                    <span class="badge-new">NEW</span>
+                    <i class="fa-solid fa-concierge-bell"></i>
+                    <span>Services</span>
+                </a>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <a class="nav-link fw-bold d-none d-lg-block" href="/listings/new">Become a host</a>
+                <div class="nav-link"><i class="fa-solid fa-globe"></i></div>
+                
+                <div class="dropdown">
+                    <div class="profile-menu shadow-sm" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-bars"></i>
+                        <i class="fa-solid fa-circle-user fs-4 text-secondary"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end profile-dropdown-content shadow-lg">
+                        <% if(!currUser){ %>
+                            <li><a class="dropdown-item fw-bold" href="/signup">Sign up</a></li>
+                            <li><a class="dropdown-item" href="/login">Log in</a></li>
+                        <% } else { %>
+                            <li><a class="dropdown-item" href="/logout">Log out</a></li>
+                        <% } %>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/listings/new">Become a host</a></li>
+                        <li><a class="dropdown-item" href="/listings">Help Centre</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle: Search Bar (Desktop) -->
+        <div class="search-container d-none d-md-flex">
+            <form class="search-bar-advanced" method="GET" action="/listings">
+                <div class="search-section">
+                    <label>Where</label>
+                    <input type="text" name="search" placeholder="Search destinations">
+                </div>
+                <div class="search-section">
+                    <label>When</label>
+                    <input type="text" placeholder="Add dates" readonly>
+                </div>
+                <div class="search-section">
+                    <label>Who</label>
+                    <input type="text" placeholder="Add guests" readonly>
+                </div>
+                <button class="btn search-btn" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>

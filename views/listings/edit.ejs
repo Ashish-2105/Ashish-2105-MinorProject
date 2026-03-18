@@ -1,0 +1,68 @@
+<% layout("/layouts/boilerplate") -%>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <h3>Edit your Listing</h3>
+            <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label for="title" class="form-lable">Title</label>
+                    <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required>
+                    <div class="valid-feedback">Good Title</div>
+                    <div class="invalid-feedback">Title Needed</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-lable">Description</label>
+                    <textarea name="listing[description]" class="form-control" required><%= listing.description %></textarea>
+                    <div class="invalid-feedback">Enter Description</div>
+                </div>
+                <div class="mb-3">
+                    Current Image <br />
+                    <img src="<%= originalImageUrl %>" class="img-thumbnail" alt="Current Image" >
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-lable">Upload New IMG</label>
+                    <input name="listing[image]" type="file" class="form-control">
+                    <div class="invalid-feedback">Provide IMG</div>
+                </div>
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="listing[category]" class="form-control" required>
+                        <option value="Rooms" <%= listing.category === "Rooms" ? "selected" : "" %>>Rooms</option>
+                        <option value="Iconic Cities" <%= listing.category === "Iconic Cities" ? "selected" : "" %>>Iconic Cities</option>
+                        <option value="Mountain Stay" <%= listing.category === "Mountain Stay" ? "selected" : "" %>>Mountain Stay</option>
+                        <option value="Castle" <%= listing.category === "Castle" ? "selected" : "" %>>Castle</option>
+                        <option value="Arctic" <%= listing.category === "Arctic" ? "selected" : "" %>>Arctic</option>
+                        <option value="Camping" <%= listing.category === "Camping" ? "selected" : "" %>>Camping</option>
+                        <option value="Farm House" <%= listing.category === "Farm House" ? "selected" : "" %>>Farm House</option>
+                        <option value="Domes" <%= listing.category === "Domes" ? "selected" : "" %>>Domes</option>
+                        <option value="Play" <%= listing.category === "Play" ? "selected" : "" %>>Play</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="mb-3">
+                        <label for="price" class="form-lable">Price</label>
+                        <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required>
+                        <div class="invalid-feedback">Provide Price</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="country" class="form-lable">Country</label>
+                        <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required>
+                        <div class="invalid-feedback">Enter Country</div>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="location" class="form-lable">Location</label>
+                    <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" required>
+                    <div class="invalid-feedback">Enter Location</div>
+                </div>
+
+                <button class="btn btn-dark edit-btn mt-3">Edit</button>
+            </form>
+        </div>
+    </div>
+    
